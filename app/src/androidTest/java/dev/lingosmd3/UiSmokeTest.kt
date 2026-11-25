@@ -30,6 +30,7 @@ import dev.lingosmd3.ui.screens.HomeScreen
 import dev.lingosmd3.ui.screens.LessonScreen
 import dev.lingosmd3.ui.screens.LoginScreen
 import dev.lingosmd3.ui.screens.ProgressScreen
+import dev.lingosmd3.ui.screens.ReminderUi
 import dev.lingosmd3.ui.screens.SettingsScreen
 import dev.lingosmd3.ui.screens.WordsetsScreen
 import dev.lingosmd3.ui.theme.LingosTheme
@@ -176,10 +177,27 @@ class UiSmokeTest {
         shot("10_postepy")
     }
 
-    @Test fun ustawienia() {
-        content { SettingsScreen("uczen@example.com", "Klasa A", true, {}, {}) }
+    @Test fun ustawienia_z_przypomnieniem() {
+        var enabled = false
+        content {
+            ReminderSettings(enabled = enabled) { enabled = it }
+        }
+        waitFor(s(R.string.settings_reminder))
         waitFor(s(R.string.settings_logout))
         shot("11_ustawienia")
+        rule.onNodeWithText(s(R.string.settings_reminder)).performClick()
+        waitFor(s(R.string.settings_reminder_time))
+        waitFor("18:00")
+        shot("12_ustawienia_przypomnienie_wlaczone")
+    }
+
+    @Composable
+    private fun ReminderSettings(enabled: Boolean, onEnabled: (Boolean) -> Unit) {
+        var on by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(enabled) }
+        SettingsScreen(
+            "uczen@example.com", "Klasa A", true, {},
+            ReminderUi(on, 18, 0, blocked = false), { on = it; onEnabled(it) }, { _, _ -> }, {}, {},
+        )
     }
 }
 

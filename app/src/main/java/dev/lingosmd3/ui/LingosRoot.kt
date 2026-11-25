@@ -1,5 +1,12 @@
 package dev.lingosmd3.ui
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
@@ -19,7 +26,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.lingosmd3.ui.screens.ReminderUi
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -126,6 +137,27 @@ private fun MainTabs(
     val homeState by home.state.collectAsStateWithLifecycle()
     var autoPlay by remember { mutableStateOf(container.autoPlayAudio) }
 
+    // --- przypomnienie o lekcji (opt-in; zgodę systemową na powiadomienia prosimy dopiero przy włączeniu) ---
+    val ctx = LocalContext.current
+    var reminderOn by remember { mutableStateOf(container.reminderEnabled) }
+    var reminderHour by remember { mutableIntStateOf(container.reminderHour) }
+    var reminderMinute by remember { mutableIntStateOf(container.reminderMinute) }
+    var notificationsAllowed by remember { mutableStateOf(NotificationManagerCompat.from(ctx).areNotificationsEnabled()) }
+    LifecycleResumeEffect(Unit) {
+        notificationsAllowed = NotificationManagerCompat.from(ctx).areNotificationsEnabled()
+        onPauseOrDispose {}
+    }
+    fun setReminder(on: Boolean) {
+        container.reminderEnabled = on
+        container.applyReminder()
+        reminderOn = on
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        notificationsAllowed = NotificationManagerCompat.from(ctx).areNotificationsEnabled()
+        // Brak zgody: opcja zostaje włączona, ale Ustawienia pokażą, że system blokuje powiadomienia (z przyciskiem do ustawień).
+        setReminder(granted || notificationsAllowed)
+    }
+
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             Tab.entries.forEachIndexed { i, t ->
@@ -147,6 +179,23 @@ private fun MainTabs(
                     group = (homeState as? Load.Ok)?.data?.page?.dashboard?.currentGroup?.name,
                     autoPlay = autoPlay,
                     onAutoPlay = { autoPlay = it; container.autoPlayAudio = it },
+                    reminder = ReminderUi(reminderOn, reminderHour, reminderMinute, blocked = !notificationsAllowed),
+                    onReminderEnabled = { on ->
+                        if (on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                            ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                        ) permission.launch(Manifest.permission.POST_NOTIFICATIONS) else setReminder(on)
+                    },
+                    onReminderTime = { h, m ->
+                        reminderHour = h; reminderMinute = m
+                        container.reminderHour = h; container.reminderMinute = m
+                        container.applyReminder()
+                    },
+                    onOpenNotificationSettings = {
+                        ctx.startActivity(
+                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    },
                     onLogout = onLogin,
                 )
             }

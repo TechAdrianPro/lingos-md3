@@ -18,6 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -51,7 +54,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -453,6 +458,9 @@ private fun HeatCell(date: LocalDate, day: ProgressDay?) {
 
 // ============================== USTAWIENIA =======================================================
 
+/** Stan przypomnienia o lekcji pokazywany w Ustawieniach. [blocked] = włączone, ale system blokuje powiadomienia. */
+data class ReminderUi(val enabled: Boolean, val hour: Int, val minute: Int, val blocked: Boolean)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
@@ -460,9 +468,14 @@ fun SettingsScreen(
     group: String?,
     autoPlay: Boolean,
     onAutoPlay: (Boolean) -> Unit,
+    reminder: ReminderUi,
+    onReminderEnabled: (Boolean) -> Unit,
+    onReminderTime: (hour: Int, minute: Int) -> Unit,
+    onOpenNotificationSettings: () -> Unit,
     onLogout: () -> Unit,
 ) {
     var confirm by rememberSaveable { mutableStateOf(false) }
+    var pickTime by rememberSaveable { mutableStateOf(false) }
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title)) }) }, containerColor = Color.Transparent) { inner ->
         LazyColumn(Modifier.padding(inner).fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
             item {
@@ -482,6 +495,28 @@ fun SettingsScreen(
                 )
                 HorizontalDivider()
             }
+            item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.settings_reminder)) },
+                    supportingContent = { Text(stringResource(R.string.settings_reminder_desc)) },
+                    trailingContent = { Switch(checked = reminder.enabled, onCheckedChange = null) },
+                    modifier = Modifier.toggleableRow(reminder.enabled, onReminderEnabled),
+                )
+            }
+            if (reminder.enabled) item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.settings_reminder_time)) },
+                    trailingContent = { Text("%02d:%02d".format(reminder.hour, reminder.minute), style = MaterialTheme.typography.titleMedium) },
+                    modifier = Modifier.clickable(role = Role.Button) { pickTime = true },
+                )
+            }
+            if (reminder.enabled && reminder.blocked) item {
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.settings_reminder_blocked), color = MaterialTheme.colorScheme.error) },
+                    supportingContent = { TextButton(onClick = onOpenNotificationSettings) { Text(stringResource(R.string.settings_reminder_open_settings)) } },
+                )
+            }
+            item { HorizontalDivider() }
             item {
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.settings_about)) },
@@ -505,6 +540,16 @@ fun SettingsScreen(
         confirmButton = { TextButton(onClick = { confirm = false; onLogout() }) { Text(stringResource(R.string.settings_logout)) } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } },
     )
+    if (pickTime) {
+        val state = rememberTimePickerState(reminder.hour, reminder.minute, is24Hour = true)
+        AlertDialog(
+            onDismissRequest = { pickTime = false },
+            title = { Text(stringResource(R.string.time_picker_title)) },
+            text = { Column(Modifier.verticalScroll(rememberScrollState())) { TimePicker(state) } },
+            confirmButton = { TextButton(onClick = { pickTime = false; onReminderTime(state.hour, state.minute) }) { Text(stringResource(R.string.ok)) } },
+            dismissButton = { TextButton(onClick = { pickTime = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
 }
 
 private fun Modifier.toggleableRow(checked: Boolean, onChange: (Boolean) -> Unit): Modifier =
