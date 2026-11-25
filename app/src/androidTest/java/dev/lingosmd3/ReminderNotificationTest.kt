@@ -21,29 +21,37 @@ class ReminderNotificationTest {
 
     @After fun cleanup() { manager.cancel(ReminderNotifier.NOTIFICATION_ID) }
 
-    private fun shown(toReview: Int): android.app.Notification {
+    /** Powiadomienia są publikowane asynchronicznie, więc czekamy (do 5 s) aż system pokaże oczekiwaną treść. */
+    private fun awaitNotification(toReview: Int, expectedText: String): android.app.Notification {
         assertTrue("powiadomienie nie zostało wysłane", ReminderNotifier.show(ctx, toReview))
-        val n = manager.activeNotifications.firstOrNull { it.id == ReminderNotifier.NOTIFICATION_ID }
-        assertNotNull("brak aktywnego powiadomienia", n)
-        return n!!.notification
+        val deadline = System.currentTimeMillis() + 5_000
+        var lastText: String? = null
+        while (System.currentTimeMillis() < deadline) {
+            val n = manager.activeNotifications.firstOrNull { it.id == ReminderNotifier.NOTIFICATION_ID }?.notification
+            lastText = n?.extras?.getCharSequence("android.text")?.toString()
+            if (n != null && lastText == expectedText) return n
+            Thread.sleep(100)
+        }
+        throw AssertionError("oczekiwano '$expectedText', system pokazuje '$lastText'")
     }
 
     @Test fun kanal_istnieje_a_tresc_jest_poprawnie_odmieniona() {
-        val n = shown(45)
+        val n = awaitNotification(45, "Masz 45 słówek do powtórki")
         assertEquals(ReminderNotifier.CHANNEL_ID, n.channelId)
         assertNotNull(manager.getNotificationChannel(ReminderNotifier.CHANNEL_ID))
         assertEquals("Czas na lekcję", n.extras.getCharSequence("android.title").toString())
-        assertEquals("Masz 45 słówek do powtórki", n.extras.getCharSequence("android.text").toString())
         assertNotNull("kliknięcie ma otwierać aplikację", n.contentIntent)
     }
 
     @Test fun liczebniki_polskie_niezaleznie_od_jezyka_urzadzenia() {
-        assertEquals("Masz 1 słówko do powtórki", shown(1).extras.getCharSequence("android.text").toString())
-        assertEquals("Masz 3 słówka do powtórki", shown(3).extras.getCharSequence("android.text").toString())
-        assertEquals("Masz 12 słówek do powtórki", shown(12).extras.getCharSequence("android.text").toString())
+        awaitNotification(1, "Masz 1 słówko do powtórki")
+        awaitNotification(3, "Masz 3 słówka do powtórki")
+        awaitNotification(12, "Masz 12 słówek do powtórki")
+        awaitNotification(22, "Masz 22 słówka do powtórki")
+        awaitNotification(25, "Masz 25 słówek do powtórki")
     }
 
     @Test fun bez_slowek_do_powtorki_tekst_ogolny() {
-        assertEquals("Zrób dzisiejszą lekcję i utrzymaj serię", shown(0).extras.getCharSequence("android.text").toString())
+        awaitNotification(0, "Zrób dzisiejszą lekcję i utrzymaj serię")
     }
 }

@@ -84,7 +84,12 @@ class UiSmokeTest {
     private fun waitFor(text: String, timeoutMs: Long = 8_000) =
         rule.waitUntil(timeoutMs) { rule.onAllNodes(hasText(text, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
 
-    private fun content(dark: Boolean = false, body: @Composable () -> Unit) = rule.setContent { LingosTheme(darkTheme = dark, content = body) }
+    private fun content(dark: Boolean = false, body: @Composable () -> Unit) = rule.setContent {
+        LingosTheme(darkTheme = dark) {
+            // Jak w LingosRoot: tło z motywu (bez tego w trybie ciemnym zrzut miałby jasne tło okna).
+            androidx.compose.material3.Surface(color = androidx.compose.material3.MaterialTheme.colorScheme.background) { body() }
+        }
+    }
 
     @Test fun login_ekran_jest_dostepny_a_przycisk_wlacza_sie_po_wypelnieniu() {
         rule.enableAccessibilityChecks()
