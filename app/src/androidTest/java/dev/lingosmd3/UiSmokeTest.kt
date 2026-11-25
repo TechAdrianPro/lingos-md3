@@ -4,6 +4,10 @@ import android.content.Context
 import android.graphics.Bitmap
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -193,7 +197,7 @@ class UiSmokeTest {
 
     @Composable
     private fun ReminderSettings(enabled: Boolean, onEnabled: (Boolean) -> Unit) {
-        var on by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(enabled) }
+        var on by remember { mutableStateOf(enabled) }
         SettingsScreen(
             "uczen@example.com", "Klasa A", true, {},
             ReminderUi(on, 18, 0, blocked = false), { on = it; onEnabled(it) }, { _, _ -> }, {}, {},
