@@ -110,19 +110,20 @@ Wyjście z lekcji: `GET {leaveUrl}` (np. `/learning/leave/dashboard`).
 - `POST {premium.answerUrl}` body `{ lessonId, identifier, answer, skip }` → `{ answer: string, feedback: Feedback, progress: Progress }`
 - `GET {premium.nextUrl}` (`cache: no-store`) → `{ step: Step }`
 
-## 4. Pozostałe akcje JSON (panel ucznia)
+## 4. Pozostałe akcje JSON (panel ucznia) – kształty z kodu strony, część potwierdzona na żywo
 
-| Metoda + ścieżka | Body | Uwagi |
-|---|---|---|
-| `POST /student/context` | JSON (zmiana grupy/poziomu, kształt z `contexts`) | |
-| `POST /student/challenges/{id}` | – | dołączenie do wyzwania |
-| `POST /student/tests/{id}/answers` | `{ answers: … }` | `409` obsługiwane osobno |
-| `POST /student/reports` / `DELETE /student/reports/{id}` | JSON | zgłoszenia błędów w słówkach |
-| `POST /student/settings/emails` | JSON | |
-| `POST /student/settings/password` | JSON | |
-| `POST /student/settings/avatar` (multipart `file`) / `DELETE` | | |
+| Metoda + ścieżka | Body | Odpowiedź | Status |
+|---|---|---|---|
+| `POST /student/settings/emails` | `{"emailTutorial":bool,"emailUpdates":bool}` | nowy obiekt ustawień e-mail (te same pola) | ✅ **na żywo** (wartości bez zmian, `200 application/json`) |
+| `POST /student/context` | bieżący/wybrany kontekst `{"kind":"group","id":36720}` (poziomy: `contexts.levels`) | pełny dashboard (jak `/student/dashboard` + `streak`, `sessionDoneToday`, `lessonLimitReached`, `finished`) | ✅ **na żywo** (ten sam kontekst) |
+| `POST /student/challenges/{id}` | brak | schemat dashboardu | ⚠️ tylko z kodu – **nie wykonano** (aktywuje wyzwanie, zmienia konto) |
+| `POST /student/settings/password` | `{"currentPassword":…,"newPassword":…}` (8–250 znaków) | `{"status":"changed"|…}` | ⚠️ tylko z kodu – nie wykonano |
+| `POST /student/reports` | `{"email":…(≤250, z „@”),"name":…(1–250),"role":…}` | `{"status":"added","recipient":{id,email,name,role,confirmed}}` | ⚠️ tylko z kodu – nie wykonano |
+| `DELETE /student/reports/{id}` | – | – | ⚠️ tylko z kodu – nie wykonano |
+| `POST /student/tests/{id}/answers` | `{"answers":…}` (`409` obsługiwany osobno) | – | ⚠️ tylko z kodu (konto bez testów) |
+| `POST /student/settings/avatar` (multipart `file`) / `DELETE` | | | ⚠️ tylko z kodu – nie wykonano |
 
-Kształty body w punkcie 4 nie zostały jeszcze wyciągnięte ze schematów (`schemas-*.js`).
+**Uwaga:** `/student/reports` to **odbiorcy raportów postępów** (np. rodzic/nauczyciel, lista `recipients` na `/student/progress`), a nie zgłoszenia błędów w słówkach (wcześniejszy opis był błędny).
 
 ## Zweryfikowane na żywo (2026-11-24/25, 3 lekcje, ok. 60 odpowiedzi)
 
@@ -165,10 +166,16 @@ Kształty body w punkcie 4 nie zostały jeszcze wyciągnięte ze schematów (`sc
 - `/student/help`, `/student/premium` → tylko `page`
 - `/student/reports` → `302 /student/progress#reports`
 
-## Niezweryfikowane (świadomie pominięte – zmieniają dane konta)
-- Akcje: `POST /student/challenges/{id}`, `/student/settings/*`, `/student/reports`, `/student/context`, testy `/student/tests/{id}/answers`.
-- `select_level`, `change_wordset`, `new_premium`, `status:browse`/`error` startu (`limit-exceeded` itd.) – nie wystąpiły.
-- Dokładny czas życia `REMEMBERME`.
+## Sesja / ciasteczka (zmierzone na żywo 2026-11-25)
+- `REMEMBERME`: `Max-Age=31536000` (**365 dni**), `secure; httponly; samesite=lax`. `PHPSESSID`: ciasteczko sesyjne (bez daty), `secure; httponly; samesite=lax`.
+- Sesja przetrwała >8 h i zmianę dnia (patrz wyżej); wygaśnięcie sesji = `302 → /h/login`.
+
+## Niezweryfikowane na żywo – i dlaczego
+Nie da się wywołać na tym koncie bez zmiany jego stanu albo wymagają stanów, których konto nie ma:
+- `select_level`, `change_wordset` – wymagają konta z poziomami / wieloma zestawami (to konto ma 1 zestaw, `levels: []`); apka otwiera te stany w przeglądarce.
+- `new_premium` i tryb `premium` (`answerUrl`/`nextUrl`) – wymaga konta premium (`user.premium: false`).
+- Błędy startu (`limit-exceeded`, `not-enough-words`, `no-premium-access`…) – wymagają wyczerpania limitu lub innego konta; obsługa jest pokryta testami jednostkowymi na ręcznie złożonych odpowiedziach zgodnych ze schematem, **nie** potwierdzona odpowiedzią serwera.
+- Akcje zmieniające konto (tabela w pkt 4 oznaczona ⚠️): aktywacja wyzwania, zmiana hasła, odbiorcy raportów, awatar.
 
 ## Klient referencyjny
 Kod w `app/src/main/java/dev/lingosmd3/data/` (`LingosApi`, `LessonParser`) implementuje całość powyżej; testy na prawdziwych (zanonimizowanych)
