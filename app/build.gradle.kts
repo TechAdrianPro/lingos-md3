@@ -15,6 +15,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -37,6 +38,8 @@ android {
         disable += "Typos"
     }
     testOptions { unitTests.isReturnDefaultValues = true }
+    // Te same zanonimizowane fixtury (prawdziwe odpowiedzi serwera) służą testom jednostkowym i testom UI na emulatorze.
+    sourceSets { getByName("androidTest") { assets.srcDir("src/test/resources") } }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 
@@ -59,8 +62,15 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.jsoup)
     debugImplementation(libs.compose.ui.tooling)
+    debugImplementation(libs.compose.ui.test.manifest)
 
     testImplementation(libs.junit)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.coroutines.test)
+
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.compose.ui.test.accessibility)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }
