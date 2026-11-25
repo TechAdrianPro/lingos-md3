@@ -19,6 +19,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -122,6 +124,7 @@ private fun MainTabs(
     onLogin: () -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    val scope = rememberCoroutineScope()
     val api = container.api
     val home: LoadViewModel<HomeData> = viewModel(key = "home") {
         LoadViewModel {
@@ -171,7 +174,16 @@ private fun MainTabs(
     ) {
         Box(Modifier.fillMaxSize()) {
             when (Tab.entries[tab]) {
-                Tab.HOME -> HomeScreen(home, onStartLesson = { onStartLesson(null) }, onLogin = onLogin)
+                Tab.HOME -> HomeScreen(
+                    home, onStartLesson = { onStartLesson(null) }, onLogin = onLogin,
+                    onActivateChallenge = { id ->
+                        scope.launch {
+                            // Po aktywacji odświeżamy ekran z serwera (źródło prawdy); błąd sieci tylko nie zmienia stanu.
+                            runCatching { api.activateChallenge(id) }
+                            home.load()
+                        }
+                    },
+                )
                 Tab.WORDSETS -> WordsetsScreen(wordsets, onBrowse = onBrowse, onLearn = { onStartLesson(it) }, onLogin = onLogin)
                 Tab.PROGRESS -> ProgressScreen(progress, onLogin = onLogin)
                 Tab.SETTINGS -> SettingsScreen(

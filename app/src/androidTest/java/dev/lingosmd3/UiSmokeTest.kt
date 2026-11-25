@@ -161,6 +161,7 @@ class UiSmokeTest {
         content { HomeScreen(vm, onStartLesson = {}, onLogin = {}) }
         waitFor(s(R.string.home_start_lesson))
         waitFor("Klasa A")
+        waitFor(s(R.string.challenge_start)) // przycisk „Rozpocznij” przy dostępnym wyzwaniu
         shot("07_start_jasny")
     }
 

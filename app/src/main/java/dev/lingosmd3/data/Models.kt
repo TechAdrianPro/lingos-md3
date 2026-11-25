@@ -1,6 +1,9 @@
 package dev.lingosmd3.data
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.intOrNull
 
 @Serializable
 data class Counts(
@@ -44,8 +47,12 @@ data class Challenge(
     val target: Int = 0,
     val activeTo: String? = null,
     val status: String = "",
+    /** `null` dla `available`, liczba (np. 0) dla `in_progress` – trzymamy surowo, żeby nieznany kształt nie psuł całego dashboardu. */
+    val progress: JsonElement? = null,
     val finishedAt: String? = null,
-)
+) {
+    val progressValue: Int? get() = (progress as? JsonPrimitive)?.intOrNull
+}
 
 @Serializable
 data class Dashboard(

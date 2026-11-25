@@ -116,7 +116,7 @@ Wyjście z lekcji: `GET {leaveUrl}` (np. `/learning/leave/dashboard`).
 |---|---|---|---|
 | `POST /student/settings/emails` | `{"emailTutorial":bool,"emailUpdates":bool}` | nowy obiekt ustawień e-mail (te same pola) | ✅ **na żywo** (wartości bez zmian, `200 application/json`) |
 | `POST /student/context` | bieżący/wybrany kontekst `{"kind":"group","id":36720}` (poziomy: `contexts.levels`) | pełny dashboard (jak `/student/dashboard` + `streak`, `sessionDoneToday`, `lessonLimitReached`, `finished`) | ✅ **na żywo** (ten sam kontekst) |
-| `POST /student/challenges/{id}` | brak | schemat dashboardu | ⚠️ tylko z kodu – **nie wykonano** (aktywuje wyzwanie, zmienia konto) |
+| `POST /student/challenges/{id}` | brak (puste body) | pełny dashboard; wyzwanie: `status` `available` → `in_progress`, `progress` `null` → `0` | ✅ **na żywo** (wyzwanie 215 „Wytrwałość I”, za zgodą użytkownika; zmiana trwała) |
 | `POST /student/settings/password` | `{"currentPassword":…,"newPassword":…}` (8–250 znaków) | `{"status":"changed"|…}` | ⚠️ tylko z kodu – nie wykonano |
 | `POST /student/reports` | `{"email":…(≤250, z „@”),"name":…(1–250),"role":…}` | `{"status":"added","recipient":{id,email,name,role,confirmed}}` | ⚠️ tylko z kodu – nie wykonano |
 | `DELETE /student/reports/{id}` | – | – | ⚠️ tylko z kodu – nie wykonano |
@@ -175,7 +175,7 @@ Nie da się wywołać na tym koncie bez zmiany jego stanu albo wymagają stanów
 - `select_level`, `change_wordset` – wymagają konta z poziomami / wieloma zestawami (to konto ma 1 zestaw, `levels: []`); apka otwiera te stany w przeglądarce.
 - `new_premium` i tryb `premium` (`answerUrl`/`nextUrl`) – wymaga konta premium (`user.premium: false`).
 - Błędy startu (`limit-exceeded`, `not-enough-words`, `no-premium-access`…) – wymagają wyczerpania limitu lub innego konta; obsługa jest pokryta testami jednostkowymi na ręcznie złożonych odpowiedziach zgodnych ze schematem, **nie** potwierdzona odpowiedzią serwera.
-- Akcje zmieniające konto (tabela w pkt 4 oznaczona ⚠️): aktywacja wyzwania, zmiana hasła, odbiorcy raportów, awatar.
+- Akcje zmieniające konto (tabela w pkt 4 oznaczona ⚠️): zmiana hasła, odbiorcy raportów (wysyłają e-mail do osoby trzeciej), awatar.
 
 ## Klient referencyjny
 Kod w `app/src/main/java/dev/lingosmd3/data/` (`LingosApi`, `LessonParser`) implementuje całość powyżej; testy na prawdziwych (zanonimizowanych)

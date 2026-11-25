@@ -21,5 +21,5 @@ Wymagane: JDK 17+ i Android SDK 36 (`local.properties` → `sdk.dir`).
 Test na żywo: `LINGOS_LIVE=1 LINGOS_USER=… LINGOS_PASS=… ./gradlew :app:testDebugUnitTest` (nie wysyła odpowiedzi).
 
 ## Ograniczenia
-Tryb premium, zmiana zestawu w trakcie lekcji i wybór poziomu otwierają się w przeglądarce. Aktywacja wyzwań i ustawienia konta nie są zaimplementowane.
+Tryb premium, zmiana zestawu w trakcie lekcji i wybór poziomu otwierają się w przeglądarce. Zmiana hasła, odbiorcy raportów i awatar nie są zaimplementowane (aktywacja wyzwań – tak).
 Biblioteki przypięte do wydań zgodnych z compileSdk 36 / AGP 8.13 (najnowsze AndroidX wymaga SDK 37 i AGP 9.1+).

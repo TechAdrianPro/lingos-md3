@@ -12,6 +12,11 @@ import dev.lingosmd3.data.ServerException
 import dev.lingosmd3.data.StaleLessonException
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.boolean
@@ -155,6 +160,30 @@ class LingosApiTest {
             server.enqueue(MockResponse().setResponseCode(code))
             try { api.answer(1, 2, "x", false); fail() } catch (_: StaleLessonException) {}
         }
+    }
+
+    @Test fun `aktywacja wyzwania - POST bez body, odpowiedz to dashboard ze zmienionym statusem`() = runBlocking {
+        // Odpowiedź złożona z prawdziwego dashboardu, ze statusem wyzwania 215 jak zmierzono na żywo (available → in_progress, postęp 0).
+        val dash = Json.parseToJsonElement(Fixtures.text("dashboard.json")).jsonObject["dashboard"]!!.jsonObject
+        val patched = JsonObject(dash + ("challenges" to JsonArray(dash["challenges"]!!.jsonArray.map { c ->
+            val o = c.jsonObject
+            if (o["id"]!!.jsonPrimitive.int == 215) JsonObject(o + mapOf("status" to JsonPrimitive("in_progress"), "progress" to JsonPrimitive(0))) else o
+        })))
+        server.enqueue(MockResponse().setBody(patched.toString()).addHeader("Content-Type", "application/json"))
+
+        val d = api.activateChallenge(215)
+        val c = d.challenges.first { it.id == 215 }
+        assertEquals("in_progress", c.status); assertEquals(0, c.progressValue)
+        assertEquals(null, d.challenges.first { it.id == 211 }.progressValue)
+        val req = server.takeRequest()
+        assertEquals("POST", req.method); assertEquals("/student/challenges/215", req.path)
+        assertEquals(0L, req.bodySize)
+    }
+
+    @Test fun `aktywacja wyzwania - zla sesja to NotAuthenticated`() = runBlocking {
+        creds = null
+        server.enqueue(Fixtures.redirect("/h/login"))
+        try { api.activateChallenge(215); fail() } catch (_: NotAuthenticatedException) {}
     }
 
     @Test fun `HTML zamiast JSON w odpowiedzi to StaleLesson`() = runBlocking {

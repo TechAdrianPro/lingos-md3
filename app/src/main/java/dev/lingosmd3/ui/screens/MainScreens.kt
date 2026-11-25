@@ -129,7 +129,12 @@ fun <T> LoadScreen(
 data class HomeData(val page: DashboardPage, val wordsets: WordsetsData?)
 
 @Composable
-fun HomeScreen(vm: LoadViewModel<HomeData>, onStartLesson: () -> Unit, onLogin: () -> Unit) {
+fun HomeScreen(
+    vm: LoadViewModel<HomeData>,
+    onStartLesson: () -> Unit,
+    onLogin: () -> Unit,
+    onActivateChallenge: (Int) -> Unit = {},
+) {
     Scaffold(
         floatingActionButton = {
             ExtendedFloatingActionButton(
@@ -188,7 +193,7 @@ fun HomeScreen(vm: LoadViewModel<HomeData>, onStartLesson: () -> Unit, onLogin: 
                 }
                 if (d.challenges.isNotEmpty()) {
                     item { Text(stringResource(R.string.home_challenges), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() }) }
-                    items(d.challenges, key = { it.id }) { ChallengeCard(it) }
+                    items(d.challenges, key = { it.id }) { ChallengeCard(it, onActivate = { onActivateChallenge(it.id) }) }
                 }
             }
         }
@@ -255,17 +260,37 @@ private fun DayDot(c: DayCell) {
 }
 
 @Composable
-private fun ChallengeCard(c: Challenge) {
+private fun ChallengeCard(c: Challenge, onActivate: () -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth().widthIn(max = 720.dp), shape = RoundedCornerShape(20.dp)) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.EmojiEvents, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(32.dp))
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(c.title, style = MaterialTheme.typography.titleMedium)
-                Text(c.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                c.activeTo?.take(10)?.let { Text(stringResource(R.string.challenge_until, it), style = MaterialTheme.typography.labelSmall) }
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.EmojiEvents, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(32.dp))
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(c.title, style = MaterialTheme.typography.titleMedium)
+                    Text(c.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    c.activeTo?.take(10)?.let { Text(stringResource(R.string.challenge_until, it), style = MaterialTheme.typography.labelSmall) }
+                }
+                Text(stringResource(R.string.challenge_prize, c.prize), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             }
-            Text(stringResource(R.string.challenge_prize, c.prize), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            when (c.status) {
+                "available" -> {
+                    val label = stringResource(R.string.challenge_start_description, c.title)
+                    FilledTonalButton(
+                        onClick = onActivate,
+                        modifier = Modifier.height(48.dp).semantics { contentDescription = label },
+                    ) { Text(stringResource(R.string.challenge_start)) }
+                }
+                "in_progress" -> {
+                    val done = c.progressValue ?: 0
+                    val text = stringResource(R.string.challenge_in_progress, done, c.target)
+                    Text(text, style = MaterialTheme.typography.labelLarge)
+                    if (c.target > 0) androidx.compose.material3.LinearProgressIndicator(
+                        progress = { (done.toFloat() / c.target).coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth().height(8.dp).clearAndSetSemantics { contentDescription = text },
+                    )
+                }
+            }
         }
     }
 }

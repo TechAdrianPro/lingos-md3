@@ -119,6 +119,21 @@ class LingosApi(
         }
     }
 
+    /**
+     * Rozpoczyna wyzwanie (`POST /student/challenges/{id}`, bez body). Zmienia stan konta: `available` → `in_progress`.
+     * Odpowiedź to pełny dashboard (ten sam kształt co `dashboard.dashboard`).
+     */
+    suspend fun activateChallenge(id: Int): Dashboard {
+        val req = Request.Builder().url(baseUrl.resolve("/student/challenges/$id")!!)
+            .post(ByteArray(0).toRequestBody()).build()
+        return call(req).use { resp ->
+            if (!resp.isSuccessful) throw ServerException(resp.code)
+            val obj = runCatching { json.parseToJsonElement(resp.body.string()) as? JsonObject }.getOrNull()
+                ?: throw ParseException("odpowiedź wyzwania nie jest JSON-em")
+            decode<Dashboard>(obj)
+        }
+    }
+
     // ---- infrastruktura ------------------------------------------------------------------------
 
     private fun get(path: String) = Request.Builder().url(baseUrl.resolve(path)!!).build()
