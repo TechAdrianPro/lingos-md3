@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write   # do utworzenia wydania z plikami APK
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,17 +40,32 @@ jobs:
             --out app/build/outputs/apk/release/lingos-md3-release-ci.apk app/build/outputs/apk/release/app-release-unsigned.apk
           rm -f ci.jks
 
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: apk
-          path: |
-            app/build/outputs/apk/debug/app-debug.apk
-            app/build/outputs/apk/release/lingos-md3-release-ci.apk
-          if-no-files-found: warn
+      - name: Weryfikacja APK (podpis, pakiet, targetSdk)
+        run: |
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          for f in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/lingos-md3-release-ci.apk; do
+            echo "== $f ($(du -h "$f" | cut -f1))"
+            "$BT/apksigner" verify --verbose "$f" | head -3
+            "$BT/aapt2" dump badging "$f" | grep -E "^package:|sdkVersion|targetSdkVersion|application-label:"
+          done
+
+      # Artefakty Actions mają limit przestrzeni na koncie – APK wystawiamy jako wydanie (release) w tym samym prywatnym repo.
+      - name: Wydanie z plikami APK
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          cp app/build/outputs/apk/debug/app-debug.apk "lingos-md3-debug-${TAG}.apk"
+          cp app/build/outputs/apk/release/lingos-md3-release-ci.apk "lingos-md3-release-${TAG}.apk"
+          gh release create "$TAG" --prerelease --target "${{ github.sha }}" \
+            --title "Build ${{ github.run_number }}" \
+            --notes "Testy, lint i R8 przeszły. Debug i release (klucz jednorazowy CI) – przed instalacją nowszej wersji odinstaluj starą." \
+            "lingos-md3-debug-${TAG}.apk" "lingos-md3-release-${TAG}.apk"
 
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: raporty
           path: |
