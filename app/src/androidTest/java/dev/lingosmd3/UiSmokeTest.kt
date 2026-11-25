@@ -77,7 +77,7 @@ class UiSmokeTest {
     }
 
     private fun waitFor(text: String, timeoutMs: Long = 8_000) =
-        rule.waitUntil(timeoutMs) { rule.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(timeoutMs) { rule.onAllNodes(hasText(text, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
 
     private fun content(dark: Boolean = false, body: @Composable () -> Unit) = rule.setContent { LingosTheme(darkTheme = dark, content = body) }
 

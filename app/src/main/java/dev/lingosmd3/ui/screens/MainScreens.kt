@@ -440,12 +440,11 @@ private fun HeatCell(date: LocalDate, day: ProgressDay?) {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            // Pierwszy dzień miesiąca podpisujemy skrótem miesiąca, żeby siatka dała się czytać bez kalendarza obok.
-            if (date.dayOfMonth == 1) Text(
-                date.month.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.forLanguageTag("pl-PL")),
-                style = MaterialTheme.typography.labelSmall, color = fg,
-            )
-            Text(date.dayOfMonth.toString(), style = MaterialTheme.typography.labelSmall, color = fg)
+            // Pierwszy dzień miesiąca podpisujemy skrótem miesiąca („1 lis”) w jednej linii, żeby komórka się mieściła.
+            val dayLabel = if (date.dayOfMonth == 1)
+                "1 " + date.month.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.forLanguageTag("pl-PL"))
+            else date.dayOfMonth.toString()
+            Text(dayLabel, style = MaterialTheme.typography.labelSmall, color = fg, maxLines = 1)
             // Liczba lekcji osobno (pogrubiona) – nie myli się z numerem dnia.
             if (lessons > 0) Text("×$lessons", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = fg)
         }

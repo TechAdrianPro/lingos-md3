@@ -117,7 +117,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ls screens/*.png >/dev/null 2>&1 && gh release upload "build-${{ github.run_number }}" screens/*.png --clobber || echo "brak zrzutów"
+          ls screens/*.png >/dev/null 2>&1 && gh release upload "build-${{ github.run_number }}" screens/*.png screens/FAIL_*.txt --clobber || echo "brak zrzutów"
           [ -f screens/logcat-errors.txt ] && gh release upload "build-${{ github.run_number }}" screens/logcat-errors.txt --clobber || true
 
       - uses: actions/upload-artifact@v4
