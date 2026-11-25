@@ -1,0 +1,17 @@
+{
+ "step": {
+  "state": "finished",
+  "progress": {
+   "current": 20,
+   "total": 20
+  },
+  "url": "/student-confirmed/group/finished"
+ },
+ "feedback": {
+  "result": 1,
+  "correct": "die Lasagne",
+  "additionalAnswers": [],
+  "audioUrl": "https://storage.example.test/audio/1.mp3",
+  "sentence": ""
+ }
+}

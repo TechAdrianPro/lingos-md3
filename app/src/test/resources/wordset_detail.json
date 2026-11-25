@@ -1,0 +1,56 @@
+{
+ "page": "wordset",
+ "user": {
+  "name": "uczen@example.com",
+  "avatar": null,
+  "premium": false
+ },
+ "wordset": {
+  "group": {
+   "id": 36720,
+   "name": "Klasa A"
+  },
+  "wordset": {
+   "id": 115091,
+   "name": "Starter - Deutsch Kompakt Neu",
+   "language": "niemiecki",
+   "counts": {
+    "new": 187,
+    "problematic": 0,
+    "learning": 116,
+    "known": 2,
+    "mastered": 1,
+    "reminded": 119,
+    "toRemind": 0,
+    "total": 306
+   }
+  },
+  "flashcards": [
+   {
+    "id": 8969426,
+    "word": "frei haben",
+    "translation": "mieć wolne",
+    "contextHtml": ""
+   },
+   {
+    "id": 8969425,
+    "word": "müde",
+    "translation": "zmęczony",
+    "contextHtml": ""
+   },
+   {
+    "id": 8969424,
+    "word": "schlafen",
+    "translation": "spać",
+    "contextHtml": ""
+   },
+   {
+    "id": 8969423,
+    "word": "ins Bett gehen",
+    "translation": "iść do łóżka",
+    "contextHtml": ""
+   }
+  ],
+  "lessonLimitReached": false
+ }
+}

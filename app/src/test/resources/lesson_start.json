@@ -1,0 +1,24 @@
+{
+ "status": "ok",
+ "lessonId": 17837639,
+ "leaveUrl": "/learning/leave/dashboard",
+ "step": {
+  "state": "exercise",
+  "progress": {
+   "current": 0,
+   "total": 20
+  },
+  "exercise": {
+   "type": "flashcard",
+   "identifier": 340104505,
+   "main": "naleśnik",
+   "additional": "",
+   "specialCharacterList": [
+    "ä",
+    "ö",
+    "ü",
+    "ß"
+   ]
+  }
+ }
+}

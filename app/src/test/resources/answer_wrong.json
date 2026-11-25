@@ -1,0 +1,28 @@
+{
+ "step": {
+  "state": "exercise",
+  "progress": {
+   "current": 0,
+   "total": 20
+  },
+  "exercise": {
+   "type": "flashcard",
+   "identifier": 340116176,
+   "main": "masło",
+   "additional": "",
+   "specialCharacterList": [
+    "ä",
+    "ö",
+    "ü",
+    "ß"
+   ]
+  }
+ },
+ "feedback": {
+  "result": 0,
+  "correct": "die Butter",
+  "additionalAnswers": [],
+  "audioUrl": "https://storage.example.test/audio/1.mp3",
+  "sentence": ""
+ }
+}

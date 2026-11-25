@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lingos MD3</string>
+
+    <!-- Logowanie -->
+    <string name="login_subtitle">Nieoficjalny klient Lingos w Material Design 3</string>
+    <string name="login_hint_user">E-mail lub login</string>
+    <string name="login_hint_pass">Hasło</string>
+    <string name="login_button">Zaloguj</string>
+    <string name="login_error_credentials">Nieprawidłowy login lub hasło.</string>
+    <string name="login_error_network">Brak połączenia z internetem.</string>
+    <string name="login_error_server">Serwer Lingos odpowiedział w nieoczekiwany sposób. Spróbuj później.</string>
+    <string name="login_disclaimer">Aplikacja jest nieoficjalna i nie ma związku z Lingos. Hasło jest szyfrowane na tym urządzeniu kluczem z Android Keystore.</string>
+    <string name="show_password">Pokaż hasło</string>
+    <string name="hide_password">Ukryj hasło</string>
+
+    <!-- Nawigacja -->
+    <string name="nav_home">Start</string>
+    <string name="nav_wordsets">Zestawy</string>
+    <string name="nav_progress">Postępy</string>
+    <string name="nav_settings">Ustawienia</string>
+    <string name="back">Wstecz</string>
+
+    <!-- Start -->
+    <string name="home_group">Grupa: %1$s</string>
+    <string name="home_start_lesson">Zacznij lekcję</string>
+    <string name="home_to_review">Do powtórki: %1$d</string>
+    <string name="home_counts_title">Twoje słówka</string>
+    <string name="home_total">Razem %1$d</string>
+    <string name="home_week_title">Ostatnie dni</string>
+    <string name="home_week_summary">W tym tygodniu: %1$s · %2$d pkt · %3$s</string>
+    <string name="home_challenges">Wyzwania</string>
+    <string name="home_limit_reached">Dzienny limit lekcji został osiągnięty. Wróć jutro!</string>
+    <string name="challenge_prize">%1$d pkt</string>
+    <string name="challenge_until">do %1$s</string>
+    <string name="count_new">Nowe</string>
+    <string name="count_learning">W nauce</string>
+    <string name="count_known">Znane</string>
+    <string name="count_mastered">Opanowane</string>
+    <string name="count_problematic">Trudne</string>
+    <string name="counts_description">Słówka: %1$s</string>
+    <string name="day_description">%1$s: %2$s</string>
+    <string-array name="weekday_short">
+        <item>Pn</item><item>Wt</item><item>Śr</item><item>Cz</item><item>Pt</item><item>So</item><item>Nd</item>
+    </string-array>
+
+    <!-- Zestawy -->
+    <string name="wordsets_title">Zestawy słówek</string>
+    <string name="wordsets_empty">Brak zestawów w tej grupie.</string>
+    <string name="wordset_words">%1$s · %2$s</string>
+    <string name="wordset_browse">Fiszki</string>
+    <string name="wordset_learn">Ucz się</string>
+    <string name="wordset_search">Szukaj słówka</string>
+    <string name="wordset_no_results">Brak wyników</string>
+
+    <!-- Postępy -->
+    <string name="progress_title">Postępy</string>
+    <string name="progress_streak">Seria: %1$s</string>
+    <string name="progress_totals">%1$s · %2$d pkt w ostatnich 12 tygodniach</string>
+    <string name="progress_day_description">%1$s: %2$s, %3$d pkt</string>
+
+    <!-- Ustawienia -->
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_account">Konto</string>
+    <string name="settings_autoplay">Odtwarzaj wymowę po odpowiedzi</string>
+    <string name="settings_autoplay_desc">Wymowa włączy się automatycznie po sprawdzeniu</string>
+    <string name="settings_logout">Wyloguj</string>
+    <string name="settings_about">O aplikacji</string>
+    <string name="settings_about_body">Nieoficjalny klient serwisu lingos.pl. Aplikacja nie jest powiązana z Lingos, może przestać działać po zmianach na stronie i korzysta wyłącznie z Twojego konta.</string>
+    <string name="settings_version">Wersja %1$s</string>
+    <string name="logout_confirm_title">Wylogować?</string>
+    <string name="logout_confirm_body">Zapisane na tym urządzeniu hasło zostanie usunięte.</string>
+    <string name="cancel">Anuluj</string>
+
+    <!-- Lekcja -->
+    <string name="lesson_close">Zamknij lekcję</string>
+    <string name="lesson_leave_title">Przerwać lekcję?</string>
+    <string name="lesson_leave_body">Postęp jest zapisany – lekcję wznowisz od tego miejsca.</string>
+    <string name="lesson_leave_confirm">Wyjdź</string>
+    <string name="lesson_stay">Zostań</string>
+    <string name="lesson_progress">Ćwiczenie %1$d z %2$d</string>
+    <string name="lesson_translate">Przetłumacz</string>
+    <string name="lesson_new_word">Nowe słowo</string>
+    <string name="lesson_answer_label">Twoja odpowiedź</string>
+    <string name="lesson_check">Sprawdź</string>
+    <string name="lesson_skip">Pomiń</string>
+    <string name="lesson_next">Dalej</string>
+    <string name="lesson_retry">Spróbuj jeszcze raz</string>
+    <string name="lesson_correct">Poprawna odpowiedź</string>
+    <string name="lesson_wrong">Błędna odpowiedź</string>
+    <string name="lesson_correct_is">Poprawnie: %1$s</string>
+    <string name="lesson_also_accepted">Także: %1$s</string>
+    <string name="lesson_play_audio">Odtwórz wymowę</string>
+    <string name="lesson_insert_char">Wstaw %1$s</string>
+    <string name="lesson_finished_title">Lekcja ukończona!</string>
+    <string name="lesson_finished_stats">Poprawnych: %1$d · Błędnych: %2$d</string>
+    <string name="lesson_finished_accuracy">Skuteczność %1$d%%</string>
+    <string name="lesson_next_lesson">Kolejna lekcja</string>
+    <string name="lesson_back_home">Wróć do ekranu głównego</string>
+    <string name="lesson_stale_title">Lekcja wygasła</string>
+    <string name="lesson_stale_body">Rozpocznij ją od nowa – wrócisz do słówek do powtórki.</string>
+    <string name="lesson_restart">Zacznij od nowa</string>
+    <string name="lesson_unsupported_title">Ten krok wymaga przeglądarki</string>
+    <string name="lesson_unsupported_body">Aplikacja nie obsługuje jeszcze tego etapu lekcji (np. zmiany zestawu, wyboru poziomu lub trybu premium).</string>
+    <string name="open_in_browser">Otwórz w przeglądarce</string>
+    <string name="denied_no_premium_access">Ta lekcja wymaga konta premium.</string>
+    <string name="denied_incorrect_group_selected">Wybrano niewłaściwą grupę.</string>
+    <string name="denied_no_group_available">Nie masz przypisanej grupy.</string>
+    <string name="denied_no_wordset_access">Brak dostępu do tego zestawu.</string>
+    <string name="denied_not_enough_words">W zestawie jest za mało słówek na lekcję.</string>
+    <string name="denied_limit_exceeded">Osiągnięto dzienny limit lekcji. Wróć jutro!</string>
+    <string name="denied_generic">Nie można rozpocząć lekcji.</string>
+
+    <!-- Błędy ogólne -->
+    <string name="loading">Ładowanie…</string>
+    <string name="error_network">Brak połączenia z internetem.</string>
+    <string name="error_server">Coś poszło nie tak po stronie serwera.</string>
+    <string name="error_parse">Serwer odpowiedział w nieoczekiwany sposób – być może Lingos zmienił stronę.</string>
+    <string name="error_auth">Sesja wygasła. Zaloguj się ponownie.</string>
+    <string name="retry">Spróbuj ponownie</string>
+    <string name="login_again">Zaloguj się</string>
+    <string name="notice_network">Brak połączenia. Spróbuj ponownie.</string>
+    <string name="notice_server">Błąd serwera. Spróbuj ponownie.</string>
+    <string name="dismiss">Zamknij</string>
+
+    <!-- Polskie liczebniki: one / few / many / other -->
+    <plurals name="plural_lessons">
+        <item quantity="one">%d lekcja</item>
+        <item quantity="few">%d lekcje</item>
+        <item quantity="many">%d lekcji</item>
+        <item quantity="other">%d lekcji</item>
+    </plurals>
+    <plurals name="plural_words">
+        <item quantity="one">%d słówko</item>
+        <item quantity="few">%d słówka</item>
+        <item quantity="many">%d słówek</item>
+        <item quantity="other">%d słówka</item>
+    </plurals>
+    <plurals name="plural_flashcards">
+        <item quantity="one">%d fiszka</item>
+        <item quantity="few">%d fiszki</item>
+        <item quantity="many">%d fiszek</item>
+        <item quantity="other">%d fiszki</item>
+    </plurals>
+    <plurals name="plural_days">
+        <item quantity="one">%d dzień</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dni</item>
+        <item quantity="other">%d dnia</item>
+    </plurals>
+    <plurals name="plural_study_days">
+        <item quantity="one">%d dzień nauki</item>
+        <item quantity="few">%d dni nauki</item>
+        <item quantity="many">%d dni nauki</item>
+        <item quantity="other">%d dnia nauki</item>
+    </plurals>
+</resources>

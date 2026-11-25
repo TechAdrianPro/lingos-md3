@@ -1,0 +1,22 @@
+{
+ "step": {
+  "state": "exercise",
+  "progress": {
+   "current": 5,
+   "total": 20
+  },
+  "exercise": {
+   "type": "flashcard",
+   "identifier": 340144020,
+   "main": "pizza",
+   "additional": "",
+   "specialCharacterList": [
+    "ä",
+    "ö",
+    "ü",
+    "ß"
+   ]
+  }
+ },
+ "feedback": null
+}

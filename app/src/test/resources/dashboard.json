@@ -1,0 +1,483 @@
+{
+ "page": "dashboard",
+ "user": {
+  "name": "uczen@example.com",
+  "avatar": null,
+  "premium": false
+ },
+ "dashboard": {
+  "kind": "group",
+  "contexts": {
+   "current": {
+    "kind": "group",
+    "id": 36720
+   },
+   "groups": [
+    {
+     "id": 36720,
+     "name": "Klasa A"
+    }
+   ],
+   "levels": []
+  },
+  "currentGroup": {
+   "id": 36720,
+   "name": "Klasa A"
+  },
+  "groups": [
+   {
+    "id": 36720,
+    "name": "Klasa A"
+   }
+  ],
+  "tests": [],
+  "challenges": [
+   {
+    "id": 211,
+    "kind": "perfect",
+    "title": "Perfekcjonizm I",
+    "description": "Wykonaj 1 lekcję z maksymalnie 1 błędem",
+    "prize": 5,
+    "target": 1,
+    "activeTo": "2026-11-30T23:59:59+01:00",
+    "status": "available",
+    "progress": null,
+    "finishedAt": null
+   },
+   {
+    "id": 212,
+    "kind": "reviews",
+    "title": "100 fiszek!",
+    "description": "Wykonaj łącznie 100 powtórek",
+    "prize": 10,
+    "target": 100,
+    "activeTo": "2026-11-30T23:59:59+01:00",
+    "status": "available",
+    "progress": null,
+    "finishedAt": null
+   },
+   {
+    "id": 213,
+    "kind": "streak",
+    "title": "Wytrwałość",
+    "description": "Ucz się przez 5 dni z rzędu",
+    "prize": 20,
+    "target": 5,
+    "activeTo": "2026-11-30T23:59:59+01:00",
+    "status": "available",
+    "progress": null,
+    "finishedAt": null
+   },
+   {
+    "id": 214,
+    "kind": "reviews",
+    "title": "200 fiszek!",
+    "description": "Wykonaj łącznie 200 powtórek",
+    "prize": 20,
+    "target": 200,
+    "activeTo": "2026-11-30T23:59:59+01:00",
+    "status": "available",
+    "progress": null,
+    "finishedAt": null
+   },
+   {
+    "id": 215,
+    "kind": "streak",
+    "title": "Wytrwałość I",
+    "description": "Ucz się przez 3 dni z rzędu",
+    "prize": 10,
+    "target": 3,
+    "activeTo": "2026-11-30T23:59:59+01:00",
+    "status": "available",
+    "progress": null,
+    "finishedAt": null
+   }
+  ],
+  "counts": {
+   "new": 202,
+   "problematic": 0,
+   "learning": 101,
+   "known": 2,
+   "mastered": 1,
+   "reminded": 59,
+   "toRemind": 45,
+   "total": 306
+  },
+  "activity": {
+   "week": {
+    "lessons": 6,
+    "points": 3,
+    "days": 2,
+    "weeks": [
+     [
+      {
+       "label": "2",
+       "title": "02.11.2026",
+       "lessons": 1,
+       "future": false
+      },
+      {
+       "label": "3",
+       "title": "03.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "4",
+       "title": "04.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "5",
+       "title": "05.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "6",
+       "title": "06.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "7",
+       "title": "07.11.2026",
+       "lessons": 1,
+       "future": false
+      },
+      {
+       "label": "8",
+       "title": "08.11.2026",
+       "lessons": 0,
+       "future": false
+      }
+     ],
+     [
+      {
+       "label": "9",
+       "title": "09.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "10",
+       "title": "10.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "11",
+       "title": "11.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "12",
+       "title": "12.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "13",
+       "title": "13.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "14",
+       "title": "14.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "15",
+       "title": "15.11.2026",
+       "lessons": 0,
+       "future": false
+      }
+     ],
+     [
+      {
+       "label": "16",
+       "title": "16.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "17",
+       "title": "17.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "18",
+       "title": "18.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "19",
+       "title": "19.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "20",
+       "title": "20.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "21",
+       "title": "21.11.2026",
+       "lessons": 0,
+       "future": false
+      },
+      {
+       "label": "22",
+       "title": "22.11.2026",
+       "lessons": 0,
+       "future": false
+      }
+     ],
+     [
+      {
+       "label": "23",
+       "title": "23.11.2026",
+       "lessons": 3,
+       "future": false
+      },
+      {
+       "label": "24",
+       "title": "24.11.2026",
+       "lessons": 3,
+       "future": false
+      },
+      {
+       "label": "25",
+       "title": "25.11.2026",
+       "lessons": 0,
+       "future": true
+      },
+      {
+       "label": "26",
+       "title": "26.11.2026",
+       "lessons": 0,
+       "future": true
+      },
+      {
+       "label": "27",
+       "title": "27.11.2026",
+       "lessons": 0,
+       "future": true
+      },
+      {
+       "label": "28",
+       "title": "28.11.2026",
+       "lessons": 0,
+       "future": true
+      },
+      {
+       "label": "29",
+       "title": "29.11.2026",
+       "lessons": 0,
+       "future": true
+      }
+     ]
+    ]
+   },
+   "today": {
+    "points": 2,
+    "lessons": 3
+   },
+   "month": {
+    "points": 7,
+    "lessons": 9,
+    "days": 5
+   },
+   "previousDays": [
+    {
+     "date": "2026-11-24",
+     "points": 2,
+     "lessons": 3
+    },
+    {
+     "date": "2026-11-23",
+     "points": 1,
+     "lessons": 3
+    },
+    {
+     "date": "2026-11-22",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-21",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-20",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-19",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-18",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-17",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-16",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-15",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-14",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-13",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-12",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-11",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-10",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-09",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-08",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-07",
+     "points": 1,
+     "lessons": 1
+    },
+    {
+     "date": "2026-11-06",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-05",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-04",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-03",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-11-02",
+     "points": 2,
+     "lessons": 1
+    },
+    {
+     "date": "2026-11-01",
+     "points": 1,
+     "lessons": 1
+    },
+    {
+     "date": "2026-10-31",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-10-30",
+     "points": 0,
+     "lessons": 0
+    },
+    {
+     "date": "2026-10-29",
+     "points": 13,
+     "lessons": 1
+    },
+    {
+     "date": "2026-10-28",
+     "points": 2,
+     "lessons": 1
+    },
+    {
+     "date": "2026-10-27",
+     "points": 1,
+     "lessons": 1
+    },
+    {
+     "date": "2026-10-26",
+     "points": 0,
+     "lessons": 0
+    }
+   ],
+   "previousMonths": [
+    {
+     "date": "2026-11-01",
+     "points": 7,
+     "lessons": 9,
+     "days": 5,
+     "of": 30
+    },
+    {
+     "date": "2026-10-01",
+     "points": 16,
+     "lessons": 3,
+     "days": 3,
+     "of": 31
+    },
+    {
+     "date": "2026-09-01",
+     "points": 3,
+     "lessons": 2,
+     "days": 2,
+     "of": 30
+    }
+   ]
+  },
+  "streak": {
+   "days": 2,
+   "today": "done"
+  },
+  "sessionDoneToday": true,
+  "lessonLimitReached": false,
+  "finished": null
+ }
+}

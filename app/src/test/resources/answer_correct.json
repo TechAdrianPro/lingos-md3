@@ -1,0 +1,28 @@
+{
+ "step": {
+  "state": "exercise",
+  "progress": {
+   "current": 1,
+   "total": 20
+  },
+  "exercise": {
+   "type": "flashcard",
+   "identifier": 340105717,
+   "main": "dżem",
+   "additional": "",
+   "specialCharacterList": [
+    "ä",
+    "ö",
+    "ü",
+    "ß"
+   ]
+  }
+ },
+ "feedback": {
+  "result": 1,
+  "correct": "der Pfannkuchen",
+  "additionalAnswers": [],
+  "audioUrl": "https://storage.example.test/audio/1.mp3",
+  "sentence": ""
+ }
+}

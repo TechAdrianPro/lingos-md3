@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Szyfrowany magazyn jest związany z kluczem urządzenia – nie przenosimy go do kopii zapasowej. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="secure_store.xml" />
+    <exclude domain="sharedpref" path="prefs.xml" />
+</full-backup-content>

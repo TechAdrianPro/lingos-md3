@@ -1,0 +1,23 @@
+{
+ "step": {
+  "state": "exercise",
+  "progress": {
+   "current": 5,
+   "total": 20
+  },
+  "exercise": {
+   "type": "new_teacher",
+   "identifier": 340144020,
+   "word": "die Pizza",
+   "translation": "pizza",
+   "context": ""
+  }
+ },
+ "feedback": {
+  "result": 1,
+  "correct": "der Schnitzel",
+  "additionalAnswers": [],
+  "audioUrl": "https://storage.example.test/audio/1.mp3",
+  "sentence": ""
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "page": "wordsets",
+ "user": {
+  "name": "uczen@example.com",
+  "avatar": null,
+  "premium": false
+ },
+ "wordsets": {
+  "kind": "group",
+  "contexts": {
+   "current": {
+    "kind": "group",
+    "id": 36720
+   },
+   "groups": [
+    {
+     "id": 36720,
+     "name": "Klasa A"
+    }
+   ],
+   "levels": []
+  },
+  "currentGroup": {
+   "id": 36720,
+   "name": "Klasa A"
+  },
+  "groups": [
+   {
+    "id": 36720,
+    "name": "Klasa A"
+   }
+  ],
+  "wordsets": [
+   {
+    "id": 115091,
+    "name": "Starter - Deutsch Kompakt Neu",
+    "language": "niemiecki",
+    "counts": {
+     "new": 202,
+     "problematic": 0,
+     "learning": 101,
+     "known": 2,
+     "mastered": 1,
+     "reminded": 59,
+     "toRemind": 45,
+     "total": 306
+    }
+   }
+  ],
+  "lessonLimitReached": false
+ }
+}
