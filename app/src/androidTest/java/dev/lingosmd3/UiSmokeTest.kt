@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -162,7 +164,7 @@ class UiSmokeTest {
 }
 
 private fun androidx.compose.ui.test.SemanticsNodeInteraction.assertTextContainsAny(vararg parts: String) {
-    val texts = fetchSemanticsNode().config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.EditableText)?.text.orEmpty()
+    val texts = fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty()
     assertTrue("pole zawiera '$texts', oczekiwano ${parts.toList()}", parts.any { it in texts })
 }
 
