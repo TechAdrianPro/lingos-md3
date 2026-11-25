@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -148,6 +149,8 @@ class UiSmokeTest {
         rule.onNodeWithText(s(R.string.lesson_next)).performClick()
 
         waitFor(s(R.string.lesson_finished_title))
+        // Na ekranie końcowym nie ma paska postępu (wcześniej błędnie pokazywał „0/0”).
+        rule.onAllNodes(hasText("0/0")).assertCountEquals(0)
         shot("06_lekcja_koniec")
         assertTrue(server.requests.count { it.startsWith("POST /learning/answer") } == 4)
     }

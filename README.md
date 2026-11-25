@@ -5,8 +5,13 @@ Nie jest powiązana z Lingos – korzysta z tych samych endpointów co strona WW
 
 ## Funkcje
 Logowanie (hasło szyfrowane AES-GCM kluczem z Android Keystore, ciche ponowne logowanie po wygaśnięciu sesji) · ekran startowy (statystyki słówek, aktywność, wyzwania)
-· zestawy i przeglądanie fiszek z wyszukiwarką · pełna lekcja (fiszki, slajdy „Nowe słowo”, znaki ä ö ü ß, wymowa, wynik z ikoną i tekstem) · postępy (siatka 12 tygodni, seria dni)
+· zestawy i przeglądanie fiszek z wyszukiwarką · pełna lekcja (fiszki, slajdy „Nowe słowo”, znaki ä ö ü ß, wymowa, wynik z ikoną i tekstem) · postępy (siatka 12 tygodni, seria dni) · codzienne przypomnienie o lekcji (opt-in, tylko gdy dziś nie było lekcji)
 · kolory dynamiczne, ciemny motyw, adaptacyjna nawigacja (pasek/szyna), obsługa klawiatury (Enter) i TalkBack.
+
+## Weryfikacja
+CI (GitHub Actions) uruchamia: testy jednostkowe (parser, klient HTTP na MockWebServer, maszyna stanów lekcji, logika przypomnień – na zanonimizowanych, prawdziwych odpowiedziach serwera),
+lint, build debug i release (R8) oraz **testy UI na emulatorze Android 15** z automatyczną kontrolą dostępności (ATF) i zrzutami ekranu dołączanymi do wydania.
+APK pojawia się jako wydanie (release) w repozytorium; build lokalny nie jest potrzebny.
 
 ## Budowanie
 Wymagane: JDK 17+ i Android SDK 36 (`local.properties` → `sdk.dir`).

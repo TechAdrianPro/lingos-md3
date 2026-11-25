@@ -108,7 +108,7 @@ fun LessonScreen(
     Scaffold(
         topBar = {
             val progress = active?.step?.progress
-            LessonTopBar(progress?.current ?: 0, progress?.total ?: 0, active != null || state is LessonState.Finished) {
+            LessonTopBar(progress?.current ?: 0, progress?.total ?: 0, showProgress = active != null) {
                 if (active != null) confirmLeave = true else onExit()
             }
         },
