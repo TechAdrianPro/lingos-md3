@@ -191,10 +191,12 @@ private fun ActiveContent(a: LessonState.Active, vm: LessonViewModel) {
     val checkFocus = remember { FocusRequester() }
     val nextFocus = remember { FocusRequester() }
 
-    var field by rememberSaveable(exercise?.identifier, a.stats.attempts, stateSaver = TextFieldValue.Saver) {
+    // „Runda” zmienia się dopiero po „Dalej” – podczas wyniku pole zachowuje wpisaną odpowiedź (do porównania z poprawną).
+    val round = a.stats.attempts - if (feedback != null) 1 else 0
+    var field by rememberSaveable(exercise?.identifier, round, stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(""))
     }
-    LaunchedEffect(exercise?.identifier, a.stats.attempts, feedback == null) {
+    LaunchedEffect(exercise?.identifier, round, feedback == null) {
         if (feedback == null && exercise is FlashcardExercise) runCatching { checkFocus.requestFocus() }
     }
     LaunchedEffect(feedback, exercise?.identifier) {
@@ -203,7 +205,7 @@ private fun ActiveContent(a: LessonState.Active, vm: LessonViewModel) {
 
     Column(Modifier.fillMaxSize().imePadding()) {
         AnimatedContent(
-            targetState = LessonCardKey(exercise, a.stats.attempts),
+            targetState = LessonCardKey(exercise, round),
             modifier = Modifier.weight(1f),
             transitionSpec = { (slideInHorizontally { it / 4 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 } + fadeOut()) },
             label = "exercise",
@@ -306,12 +308,16 @@ private fun NewWordCard(ex: NewWordExercise) {
     Card(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        ),
     ) {
         Column(Modifier.padding(24.dp).animateContentSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Rounded.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary)
-                Text(stringResource(R.string.lesson_new_word).uppercase(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                // Para kolorów kontener/„on” gwarantuje kontrast niezależnie od palety dynamicznej.
+                Icon(Icons.Rounded.AutoAwesome, null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                Text(stringResource(R.string.lesson_new_word).uppercase(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
             }
             Text(ex.word, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
             Text(ex.translation, style = MaterialTheme.typography.headlineSmall)

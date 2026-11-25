@@ -398,7 +398,7 @@ fun ProgressScreen(vm: LoadViewModel<List<ProgressDay>>, today: LocalDate = Loca
                     }
                 }
                 item {
-                    SectionCard(stringResource(R.string.progress_title)) {
+                    SectionCard(stringResource(R.string.progress_grid_title)) {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Row(Modifier.fillMaxWidth()) {
                                 names.forEach { Text(it, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall) }
@@ -439,7 +439,16 @@ private fun HeatCell(date: LocalDate, day: ProgressDay?) {
         Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp)).background(bg).clearAndSetSemantics { contentDescription = desc },
         contentAlignment = Alignment.Center,
     ) {
-        Text(if (lessons > 0) lessons.toString() else date.dayOfMonth.toString(), style = MaterialTheme.typography.labelMedium, color = fg)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            // Pierwszy dzień miesiąca podpisujemy skrótem miesiąca, żeby siatka dała się czytać bez kalendarza obok.
+            if (date.dayOfMonth == 1) Text(
+                date.month.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.forLanguageTag("pl-PL")),
+                style = MaterialTheme.typography.labelSmall, color = fg,
+            )
+            Text(date.dayOfMonth.toString(), style = MaterialTheme.typography.labelSmall, color = fg)
+            // Liczba lekcji osobno (pogrubiona) – nie myli się z numerem dnia.
+            if (lessons > 0) Text("×$lessons", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = fg)
+        }
     }
 }
 

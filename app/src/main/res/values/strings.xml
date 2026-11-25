@@ -55,6 +55,7 @@
 
     <!-- Postępy -->
     <string name="progress_title">Postępy</string>
+    <string name="progress_grid_title">Ostatnie 12 tygodni</string>
     <string name="progress_streak">Seria: %1$s</string>
     <string name="progress_totals">%1$s · %2$d pkt w ostatnich 12 tygodniach</string>
     <string name="progress_day_description">%1$s: %2$s, %3$d pkt</string>
@@ -134,24 +135,24 @@
         <item quantity="one">%d słówko</item>
         <item quantity="few">%d słówka</item>
         <item quantity="many">%d słówek</item>
-        <item quantity="other">%d słówka</item>
+        <item quantity="other">%d słówek</item>
     </plurals>
     <plurals name="plural_flashcards">
         <item quantity="one">%d fiszka</item>
         <item quantity="few">%d fiszki</item>
         <item quantity="many">%d fiszek</item>
-        <item quantity="other">%d fiszki</item>
+        <item quantity="other">%d fiszek</item>
     </plurals>
     <plurals name="plural_days">
         <item quantity="one">%d dzień</item>
         <item quantity="few">%d dni</item>
         <item quantity="many">%d dni</item>
-        <item quantity="other">%d dnia</item>
+        <item quantity="other">%d dni</item>
     </plurals>
     <plurals name="plural_study_days">
         <item quantity="one">%d dzień nauki</item>
         <item quantity="few">%d dni nauki</item>
         <item quantity="many">%d dni nauki</item>
-        <item quantity="other">%d dnia nauki</item>
+        <item quantity="other">%d dni nauki</item>
     </plurals>
 </resources>

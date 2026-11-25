@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.lingosmd3.data.ProgressDay
 import dev.lingosmd3.ui.LessonViewModel
@@ -34,6 +35,9 @@ import dev.lingosmd3.ui.screens.WordsetsScreen
 import dev.lingosmd3.ui.theme.LingosTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
+import org.junit.rules.RuleChain
+import org.junit.rules.TestWatcher
+import org.junit.runner.Description
 import org.junit.Test
 import java.io.File
 import java.io.FileOutputStream
@@ -45,7 +49,22 @@ import java.time.LocalDate
  * Zrzuty ekranu trafiają do filesDir/screens (CI pobiera je przez run-as) i są dołączane do wydania przez CI.
  */
 class UiSmokeTest {
-    @get:Rule val rule = createComposeRule()
+    private val compose = createComposeRule()
+    private val rule get() = compose
+
+    /** Przy porażce zapisuje zrzut ekranu i drzewo semantyki – widać, co faktycznie było na ekranie. */
+    private val onFail = object : TestWatcher() {
+        override fun failed(e: Throwable, d: Description) {
+            runCatching { shot("FAIL_${d.methodName}") }
+            runCatching {
+                val dir = File(ctx.filesDir, "screens").apply { mkdirs() }
+                val tree = rule.onRoot(useUnmergedTree = true).printToString(maxDepth = 40)
+                File(dir, "FAIL_${d.methodName}.txt").writeText("${e}\n\n$tree")
+            }
+        }
+    }
+
+    @get:Rule val chain: RuleChain = RuleChain.outerRule(compose).around(onFail)
 
     private val ctx: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private fun s(@StringRes id: Int) = ctx.getString(id)
@@ -123,12 +142,12 @@ class UiSmokeTest {
         assertTrue(server.requests.count { it.startsWith("POST /learning/answer") } == 4)
     }
 
-    @Test fun ekran_startowy_jasny_i_ciemny() {
+    @Test fun ekran_startowy_jasny() {
         val api = FakeServer().api()
         val vm = LoadViewModel { HomeData(api.dashboard(), api.wordsets().wordsets) }
         content { HomeScreen(vm, onStartLesson = {}, onLogin = {}) }
         waitFor(s(R.string.home_start_lesson))
-        waitFor("Perfekcjonizm")
+        waitFor("Klasa A")
         shot("07_start_jasny")
     }
 
@@ -137,6 +156,7 @@ class UiSmokeTest {
         val vm = LoadViewModel { HomeData(api.dashboard(), api.wordsets().wordsets) }
         content(dark = true) { HomeScreen(vm, onStartLesson = {}, onLogin = {}) }
         waitFor(s(R.string.home_start_lesson))
+        waitFor("Klasa A")
         shot("08_start_ciemny")
     }
 
