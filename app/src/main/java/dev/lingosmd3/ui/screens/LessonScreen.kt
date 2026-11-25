@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -167,7 +168,8 @@ private fun LessonTopBar(current: Int, total: Int, showProgress: Boolean, onClos
     val fraction by animateFloatAsState(target, label = "progress")
     val desc = stringResource(R.string.lesson_progress, current.coerceAtMost(total.coerceAtLeast(current)), total)
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
+        // Aplikacja jest edge-to-edge: własny pasek musi sam odsunąć się od paska stanu (Scaffold robi to tylko dla TopAppBar).
+        Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onClose, Modifier.size(48.dp)) { Icon(Icons.Rounded.Close, stringResource(R.string.lesson_close)) }
