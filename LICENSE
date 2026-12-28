@@ -3,7 +3,10 @@ Copyright (c) 2026 TechAdrianPro. Wszelkie prawa zastrzeżone.
 Kod i pozostałe materiały w tym repozytorium są udostępnione wyłącznie do wglądu.
 Bez uprzedniej pisemnej zgody autora nie wolno ich używać, kopiować, modyfikować,
 rozpowszechniać ani włączać do innych projektów, w całości ani w części.
-Dotyczy to także gotowych plików APK.
+
+Wyjątek: gotowe pliki APK opublikowane przez autora w wydaniach tego repozytorium
+wolno każdemu pobrać, zainstalować i używać. Nie wolno ich modyfikować ani
+rozpowszechniać dalej.
 
 Zastrzeżenie nie ogranicza praw wynikających z bezwzględnie obowiązujących przepisów
 ani z regulaminu GitHub (wyświetlanie i forkowanie repozytorium w serwisie GitHub).
@@ -15,6 +18,8 @@ Copyright (c) 2026 TechAdrianPro. All rights reserved.
 
 The code and other materials in this repository are published for viewing only.
 No permission is granted to use, copy, modify, distribute or incorporate them,
-in whole or in part, including the APK builds, without the author's prior written consent.
+in whole or in part, without the author's prior written consent.
+Exception: anyone may download, install and use the APK builds published by the author
+in this repository's releases. Modifying or redistributing them is not permitted.
 Rights granted by mandatory law and by the GitHub Terms of Service (viewing and
 forking on GitHub) are not affected. Third-party libraries keep their own licenses.
